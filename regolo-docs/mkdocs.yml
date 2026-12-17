@@ -31,7 +31,14 @@ nav:
       - Function Calling: models/features/function-calling.md
       - Structured Outputs: models/features/structured-outputs.md
       - Fallbacks: models/features/fallbacks.md
-    - Custom Models: models/custom-models.md
+    - Custom Models:
+      - Quick Start: models/custom-models.md
+      - Register a Model: models/custom-models/register.md
+      - Deployment Settings: models/custom-models/deploy.md
+      - Send Requests: models/custom-models/inference.md
+      - Sessions and Billing: models/custom-models/sessions.md
+      - Python SDK and CLI: models/custom-models/client.md
+      - Management API: models/custom-models/api.md
     - FAQ: models/features/faq.md
 
   - Status:

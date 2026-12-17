@@ -1,76 +1,33 @@
 ---
-description: "Deploy custom open-weights models from Hugging Face onto dedicated Regolo GPU instances. Enjoy full resource control, vLLM acceleration, and EU data privacy."
+description: "Register a Hugging Face model, deploy it on a Regolo GPU, send a chat request, and stop the session."
 ---
 
 # Custom Models
 
-Regolo’s **Custom Models** functionality allows you to upload and deploy your own AI models from Hugging Face onto dedicated infrastructure. You maintain full control over the GPU resources, ensuring consistent performance for your specific use cases.
+Use **Custom Models** to serve a model from Hugging Face under a name you choose. A **registration** saves a specific revision in your library. A **deployment** starts a GPU session for that revision. You can stop the session and deploy the same registration again later.
 
----
+This walkthrough uses a chat model. For automation, see the [Python SDK and CLI](custom-models/client.md) or the [Management API](custom-models/api.md).
 
-## Quick Start Guide
+## Add a model
 
-Follow these steps to bring your own model to Regolo:
+1. Open [Custom Models](https://dashboard.regolo.ai/custom-models) and select **Add Model**.
+2. Paste a **Hugging Face URL**, for example `https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct`.
+3. Set **Model Name** to `my-chat`. For a private or gated repository, supply a [Hugging Face access token](custom-models/register.md) with read access.
+4. Select **Add Model**. In **Inference → Your Models Library**, wait for **Ready**. If the scan stops, [check the status badge](custom-models/register.md#read-the-scan-result).
 
-1. **Add your model**: Click the **"Add model"** button in the top-right corner of your dashboard.
-2. **Import from Hugging Face**: Enter the Hugging Face model URL.
-3. **Save to Library**: Rename the model if desired and save it to your personal library.
-4. **Deploy**: Click **"Deploy model"** from your library list.
-5. **Select Instance**: Choose a hardware instance with the appropriate GPU size and count for your model.
-6. **Authenticate**: Use an active Regolo API key with **"All models"** permissions to begin making calls.
+## Start a GPU session
 
-!!! warning
-    A Regolo key with proper authorization for **all models** is required to ensure successful API calls.
+1. Select **Deploy Model** beside `my-chat`. Review the model and pricing information, then select **Proceed**.
+2. Choose an available [GPU plan](custom-models/deploy.md). For this example, keep the default engine settings.
+3. Check the hourly price and select **Deploy Model** to start the session. Complete any account activation or payment prompts.
+4. Wait for **Running** in the **Inference** tab. **Ready** means the model passed its scan. **Running** means you can send requests.
 
----
+!!! tip "Allow time for both steps"
+    Registration and deployment have separate waits. The waiting time, may be about **20–35 minutes** after registration began. For a scheduled demo, deploy early and send a test request before you start. See [startup timings](custom-models/deploy.md#how-long-does-startup-take).
 
-## Model Support & Specific Endpoints
+## Test and stop
 
-While you are free to upload any supported model, the API endpoint you use depends on the **Model Family**. You must follow the same URI and body structure used for our regular inference services.
+Use **Copy Example CURL to Clipboard** beside the deployed model or follow [Send Requests](custom-models/inference.md). Use an active Regolo API key with **All models** access.
 
-| Model Type | Endpoint Path |
-| --- | --- |
-| **Text Generation (LLMs)** | `/custom-model/v1/chat/completions` |
-| **Image Generation** | `/custom-model/v1/images/generations` |
-| **Speech-To-Text** | `/custom-model/v1/audio/transcriptions` |
-| **Embeddings** | `/custom-model/v1/embeddings` |
-| **Rerankers** | `/custom-model/v1/rerank` |
-
-!!! info
-    Ensure you use the specific endpoint corresponding to the model's functionality (e.g., Image, Audio, or Reranker) as detailed in our [Swagger](https://docs.api.regolo.ai/) or on Model Families documentation.
-
----
-
-## Deployment Requirements & Stability
-
-To ensure a successful deployment and avoid service interruptions, please verify the following before launching:
-
-* **vLLM Compatibility**: For LLMs, ensure your model architecture is supported by vLLM. Check the [vLLM supported models list](https://docs.vllm.ai/en/stable/models/supported_models/).
-* **Hardware Matching**: Verify the model's size and minimum VRAM requirements. The instance size must match or exceed these demands to prevent deployment failures.
-* **Startup Latency**: Startup times typically range from **a few minutes up to 15 minutes**. During this window, the endpoint will remain unavailable while the weights are loaded.
-
----
-
-## Custom Inference Example
-
-**Base URL:** `https://api.regolo.ai/custom-model/v1/`
-
-```bash
-curl -X POST \
-https://api.regolo.ai/custom-model/v1/chat/completions/ \
--H "Authorization: Bearer YOUR-REGOLO-API-KEY" \
--H "Content-Type: application/json" \
--d '{
-  "model": "YOUR_CUSTOM_MODEL_NAME",
-  "messages": [{"role": "user", "content": "Hello!"}]
-}'
-
-```
-
----
-
-## Pricing & Billing
-
-* **Hourly Usage**: Charges are based on the duration the instance is active.
-* **Initial Charge**: You will be billed for the **first hour** immediately upon deployment.
-* **Invoicing**: Monthly invoices detailing total hours and charges are available in your dashboard.
+!!! warning "Stop the session when you finish"
+    Select **Stop Model** in your library and check the session in **Archive**. Closing the browser leaves the session open. Running replicas accrue [usage charges](custom-models/sessions.md) even between requests.
