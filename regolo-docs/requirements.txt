@@ -1,2 +1,8 @@
-mkdocs==1.6
+mkdocs==2.0.dev6
 mkdocs-material==9.7.4
+Markdown==3.11.4
+pymdown-extensions==14.0
+PyYAML>=6,<7
+beautifulsoup4>=4.12,<5
+livereload==2.7.1
+ghp-import==2.1.0

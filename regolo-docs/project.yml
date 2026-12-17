@@ -1,5 +1,6 @@
 site_name: "Regolo Docs"
 repo_url: "https://github.com/regolo-ai/regoloai-doc"
+repo_name: GitHub
 site_url: "https://docs.regolo.ai"
 site_description: "Run open-source AI models with an OpenAI-compatible cloud API. Access LLMs, vision, embeddings, OCR, and rerankers on EU infrastructure with zero data retention."
 
@@ -51,6 +52,7 @@ nav:
 
 theme:
   name: material
+  language: en
   custom_dir: overrides
   logo: assets/light-logo.png
   favicon: assets/favicon.png
@@ -69,7 +71,6 @@ theme:
         name: Switch to dark mode
   font:
     text: Space Grotesk
-    text: Space Grotesk
   features:
     - navigation.instant
     - navigation.tracking
@@ -82,8 +83,6 @@ theme:
     - search.suggest
     - search.highlight
 
-plugins:
-  - search
 
 markdown_extensions:
   - md_in_html
@@ -93,9 +92,6 @@ markdown_extensions:
   - pymdownx.superfences
   - pymdownx.tabbed:
       alternate_style: true
-  - pymdownx.emoji:
-      emoji_index: !!python/name:material.extensions.emoji.twemoji
-      emoji_generator: !!python/name:material.extensions.emoji.to_svg
 
 extra:
   homepage: https://regolo.ai
